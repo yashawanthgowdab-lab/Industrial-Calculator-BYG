@@ -1,87 +1,12 @@
-Industrial Calculator BYG
-INDUSTRIAL CALCULATORBYG • PRECISION ENGINEERING SUITE
-◐
-ENGINEERING WORKSTATION · OFFLINE
-Calculate with confidence.
-Material weight • stock planning • geometry • cost
-◈ Weight⬡ Irregular⌁ CAD files▣ Stock & Cost≋ Cutting▤ Projects◉ Materials
-01 / PRECISION MASS
-Material Weight
-35+ profiles
-Material & Geometry
-Material grade
-Density · g/cm³Unitsmmcminchmetrefeet
-Profile / shape
-Polygon points — x,y pairs separated by semicolon0,0;100,0;100,50;0,50
-LIVE ENGINEERING RESULT
-WEIGHT PER PIECE
-— kg
-Enter valid dimensions
-Solid volume—
-Batch weight—
-Density sourceApprox. / editable
-PiecesRate · ₹/kg
-MATERIAL ESTIMATE₹ 0.00
-＋ Add to project↧ CSV▣ PDF / Print
-Engineering estimates. Confirm supplier density, stock tolerance and manufacturing allowances before purchase.
-02 / CUSTOM SOLIDS
-Irregular Geometry
-Non-overlap assumption
-Build weight using additive/subtractive solids. For overlapping features, enter their true net volumes or use a CAD solid model. This tool does not execute geometric Boolean operations.
-Operation＋ Add material− Remove / holeFeature shape
-Number of identical features＋ Add geometry feature
-GEOMETRY STACK
-No features added.
-Net volume0 mm³
-Net material weight0 kg
-Use as weight inputClear stack
-Volume arithmetic is only valid when additions don't overlap each other and removed volumes lie entirely within material without overlaps.
-03 / LOCAL FILE ANALYSIS
-CAD / Mesh Import
-On-device
-Analyze STL and OBJ triangle meshes, or a closed DXF lightweight polyline. Files are processed locally. STEP/IGES solid import needs an Open CASCADE engine and is not available in this build.
-Choose CAD / mesh file
-Model input unitsmminchcmmetreDXF extrusion thickness (input units)
-Choose a file to inspect its geometry.
-Use verified volume in calculator
-A closed mesh edge test alone cannot prove a mesh is free of self-intersections or face-orientation errors. Treat results as preliminary.
-04 / RAW MATERIAL PLANNING
-Stock & Cost
-CNC • VMC
-FINISHED BLOCK TO RAW STOCK
-Finish dimensions and allowance added on each side, in millimetres.
-Calculate raw material
-Raw dimensions—
-Raw stock mass—
-Machining removal—
-ESTIMATE & SCRAP RECOVERY
-Pulls the current selected material, density and entered part weight.
-Calculate total estimate
-Enter values to calculate.
-05 / UTILIZATION
-Cutting Optimizer
-Kerf aware
-BAR / ROD CUTTING
-Optimize bar cuts
-RECTANGULAR PLATE CUTTING
-Optimize plate layout
-06 / PARTS & BATCHES
-Assembly Projects
-Saved locally
-Current project name
-Assembly / batch total0 kg
-Add parts from the Weight tab.
-Export parts CSVBackup JSONClear project
-Project data remains on this device unless you export it.
-07 / DENSITY REFERENCE
-Material Database
-Approx. values
-Find material
-Material / grade
-g/cm³
-Category
-ADD CUSTOM MATERIAL
-NameDensity · g/cm³
-＋ Save custom material
-Density database contains indicative values, not certified grade standards. Change the density in Weight view for each supplier.
-Industrial Calculator BYG© Momenta Innotech Pvt. Ltd.
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091725"><meta name="description" content="Offline precision engineering weight and material costing calculator"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="app.css"><title>Industrial Calculator BYG</title></head><body>
+<div class="shell"><header class="top"><div class="brand"><img class="mark" src="assets/logo.svg" alt="BYG mark"><div><strong>INDUSTRIAL <em>CALCULATOR</em></strong><small>BYG • PRECISION ENGINEERING SUITE</small></div></div><button id="themeBtn" class="iconBtn" aria-label="Toggle theme" title="Theme">◐</button></header>
+<div class="banner"><div><div class="eyebrow">ENGINEERING WORKSTATION · OFFLINE</div><h1>Calculate with <span>confidence.</span></h1><p>Material weight • stock planning • geometry • cost</p></div><div class="heroGraphic" aria-hidden="true"><svg viewBox="0 0 250 170"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6c8e0"/><stop offset=".45" stop-color="#5d82a3"/><stop offset="1" stop-color="#243e55"/></linearGradient></defs><path d="M45 65 125 28 215 71 137 112Z" fill="#adcbe3"/><path d="M45 65v65l92 39v-57Z" fill="#52728a"/><path d="M137 112v57l78-42V71Z" fill="url(#m)"/><ellipse cx="132" cy="72" rx="35" ry="17" fill="#1a3853" stroke="#c5e9ff" stroke-width="4"/><ellipse cx="132" cy="72" rx="19" ry="10" fill="#091725" stroke="#39607d" stroke-width="2"/><path d="M49 134 138 174 225 130" fill="none" stroke="#05c1ff" stroke-width="2" stroke-dasharray="6 7"/></svg></div></div>
+<nav class="tabs" id="nav" aria-label="Calculator modules"><button data-tab="weight" class="active">◈ Weight</button><button data-tab="custom">⬡ Irregular</button><button data-tab="cad">⌁ CAD files</button><button data-tab="stock">▣ Stock & Cost</button><button data-tab="cutting">≋ Cutting</button><button data-tab="projects">▤ Projects</button><button data-tab="materials">◉ Materials</button></nav>
+<main><section id="weight" class="page active"><div class="sectionHead"><div><div class="eyebrow">01 / PRECISION MASS</div><h2>Material Weight</h2></div><span class="tag">35+ profiles</span></div><div class="grid two"><article class="card"><div class="cardTitle">Material & Geometry</div><label>Material grade<select id="material"></select></label><div class="pair"><label>Density · g/cm³<input id="density" type="number" min="0.001" step="0.001" value="14.5"></label><label>Units<select id="units"><option value="mm">mm</option><option value="cm">cm</option><option value="in">inch</option><option value="m">metre</option><option value="ft">feet</option></select></label></div><label>Profile / shape<select id="shape"></select></label><div id="geometryPreview" class="preview" aria-label="Shape drawing"></div><div class="formGrid" id="dimensions"></div><label id="polygonBox" hidden>Polygon points — x,y pairs separated by semicolon<textarea id="polygonPoints" rows="3">0,0;100,0;100,50;0,50</textarea></label></article><article class="card results"><div class="cardTitle">LIVE ENGINEERING RESULT</div><div class="resultHero"><small>WEIGHT PER PIECE</small><div class="bigWeight" id="weightResult">— <i>kg</i></div><div class="fine" id="gramsResult">Enter valid dimensions</div></div><div class="spec"><span>Solid volume</span><strong id="volumeResult">—</strong></div><div class="spec"><span>Batch weight</span><strong id="batchResult">—</strong></div><div class="spec"><span>Density source</span><strong id="sourceResult">Approx. / editable</strong></div><div class="pair"><label>Pieces<input id="qty" type="number" min="1" value="1" step="1"></label><label>Rate · ₹/kg<input id="rate" type="number" min="0" value="0" step="0.01"></label></div><div class="priceBlock"><small>MATERIAL ESTIMATE</small><strong id="costResult">₹ 0.00</strong></div><div id="calcError" class="message" role="alert" hidden></div><div class="actions"><button id="savePart" class="primary">＋ Add to project</button><button id="exportOne">↧ CSV</button><button id="printOne">▣ PDF / Print</button></div><p class="disclaimer">Engineering estimates. Confirm supplier density, stock tolerance and manufacturing allowances before purchase.</p></article></div></section>
+<section id="custom" class="page"><div class="sectionHead"><div><div class="eyebrow">02 / CUSTOM SOLIDS</div><h2>Irregular Geometry</h2></div><span class="tag warning">Non-overlap assumption</span></div><div class="grid two"><article class="card"><p class="muted">Build weight using additive/subtractive solids. For overlapping features, enter their true net volumes or use a CAD solid model. This tool does not execute geometric Boolean operations.</p><label>Operation<select id="featureOp"><option value="1">＋ Add material</option><option value="-1">− Remove / hole</option></select></label><label>Feature shape<select id="featureShape"></select></label><div class="formGrid" id="featureDims"></div><label>Number of identical features<input id="featureQty" type="number" min="1" value="1" step="1"></label><button class="primary full" id="addFeature">＋ Add geometry feature</button></article><article class="card"><div class="cardTitle">GEOMETRY STACK</div><div id="featureList" class="stack"><p class="muted">No features added.</p></div><div class="spec"><span>Net volume</span><strong id="featureVolume">0 mm³</strong></div><div class="spec"><span>Net material weight</span><strong id="featureWeight">0 kg</strong></div><div class="actions"><button id="featureToWeight">Use as weight input</button><button id="featureReset">Clear stack</button></div><p class="disclaimer">Volume arithmetic is only valid when additions don't overlap each other and removed volumes lie entirely within material without overlaps.</p></article></div></section>
+<section id="cad" class="page"><div class="sectionHead"><div><div class="eyebrow">03 / LOCAL FILE ANALYSIS</div><h2>CAD / Mesh Import</h2></div><span class="tag">On-device</span></div><article class="card"><p class="muted">Analyze STL and OBJ triangle meshes, or a closed DXF lightweight polyline. Files are processed locally. STEP/IGES solid import needs an Open CASCADE engine and is not available in this build.</p><label>Choose CAD / mesh file<input id="cadFile" type="file" accept=".stl,.obj,.dxf,.step,.stp,.igs,.iges"></label><div class="pair"><label>Model input units<select id="cadUnits"><option value="mm">mm</option><option value="in">inch</option><option value="cm">cm</option><option value="m">metre</option></select></label><label>DXF extrusion thickness (input units)<input id="cadThickness" type="number" value="10" min="0.001" step="0.01"></label></div><div class="cadBox"><svg viewBox="0 0 180 130" aria-hidden="true"><path d="M38 44 96 14l55 28-55 33Z" fill="#7498b7" stroke="#dcefff"/><path d="M38 44v56l58 28V75Z" fill="#355570" stroke="#dcefff"/><path d="M96 75v53l55-30V42Z" fill="#526f89" stroke="#dcefff"/></svg><div id="cadInfo">Choose a file to inspect its geometry.</div></div><div class="actions"><button id="cadToWeight" disabled>Use verified volume in calculator</button></div><p class="disclaimer">A closed mesh edge test alone cannot prove a mesh is free of self-intersections or face-orientation errors. Treat results as preliminary.</p></article></section>
+<section id="stock" class="page"><div class="sectionHead"><div><div class="eyebrow">04 / RAW MATERIAL PLANNING</div><h2>Stock & Cost</h2></div><span class="tag">CNC • VMC</span></div><div class="grid two"><article class="card"><div class="cardTitle">FINISHED BLOCK TO RAW STOCK</div><div class="formGrid" id="stockDims"></div><p class="muted">Finish dimensions and allowance added on each side, in millimetres.</p><button id="computeStock" class="primary full">Calculate raw material</button><div class="spec"><span>Raw dimensions</span><strong id="stockDimsResult">—</strong></div><div class="spec"><span>Raw stock mass</span><strong id="stockMassResult">—</strong></div><div class="spec"><span>Machining removal</span><strong id="stockScrapResult">—</strong></div></article><article class="card"><div class="cardTitle">ESTIMATE & SCRAP RECOVERY</div><p class="muted">Pulls the current selected material, density and entered part weight.</p><div class="formGrid" id="costDims"></div><button id="computeCost" class="primary full">Calculate total estimate</button><div id="costDetails" class="resultLines">Enter values to calculate.</div></article></div></section>
+<section id="cutting" class="page"><div class="sectionHead"><div><div class="eyebrow">05 / UTILIZATION</div><h2>Cutting Optimizer</h2></div><span class="tag">Kerf aware</span></div><div class="grid two"><article class="card"><div class="cardTitle">BAR / ROD CUTTING</div><div class="formGrid" id="barDims"></div><button id="computeBar" class="primary full">Optimize bar cuts</button><div id="barResult" class="resultLines"></div></article><article class="card"><div class="cardTitle">RECTANGULAR PLATE CUTTING</div><div class="formGrid" id="plateDims"></div><button id="computePlate" class="primary full">Optimize plate layout</button><div id="plateResult" class="resultLines"></div><div id="plateDrawing" class="preview" aria-label="Cutting layout"></div></article></div></section>
+<section id="projects" class="page"><div class="sectionHead"><div><div class="eyebrow">06 / PARTS & BATCHES</div><h2>Assembly Projects</h2></div><span class="tag">Saved locally</span></div><article class="card"><label>Current project name<input id="projectName" value="My production batch" maxlength="80"></label><div class="spec"><span>Assembly / batch total</span><strong id="projectTotal">0 kg</strong></div><div id="projectList" class="projectList"><p class="muted">Add parts from the Weight tab.</p></div><div class="actions"><button id="projectCsv" class="primary">Export parts CSV</button><button id="projectJson">Backup JSON</button><button id="clearProject">Clear project</button></div><p class="disclaimer">Project data remains on this device unless you export it.</p></article></section>
+<section id="materials" class="page"><div class="sectionHead"><div><div class="eyebrow">07 / DENSITY REFERENCE</div><h2>Material Database</h2></div><span class="tag">Approx. values</span></div><article class="card"><label>Find material<input id="materialSearch" placeholder="Search steel, carbide, PEEK, 6061…"></label><div class="materialTable"><table><thead><tr><th>Material / grade</th><th>g/cm³</th><th>Category</th></tr></thead><tbody id="materialRows"></tbody></table></div><div class="cardTitle">ADD CUSTOM MATERIAL</div><div class="pair"><label>Name<input id="newMatName" placeholder="Supplier carbide grade"></label><label>Density · g/cm³<input id="newMatDensity" type="number" step=".001" min=".001"></label></div><button id="addMaterial" class="primary">＋ Save custom material</button><p class="disclaimer">Density database contains indicative values, not certified grade standards. Change the density in Weight view for each supplier.</p></article></section></main>
+<footer><img src="assets/logo.svg" alt="" width="32" height="32"><span>Industrial Calculator BYG</span><span>© Momenta Innotech Pvt. Ltd.</span></footer></div><script type="module" src="app.js"></script></body></html>
