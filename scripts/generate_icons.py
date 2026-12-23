@@ -6,7 +6,8 @@ import math
 from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 assets=ROOT/'www'/'assets';assets.mkdir(parents=True,exist_ok=True)
-source=assets/'icon-512.png'
+source=assets/'approved-byg-logo.jpg'
+if not source.exists(): source=assets/'icon-512.png'
 if source.exists(): base=Image.open(source).convert('RGB').resize((512,512),Image.Resampling.LANCZOS)
 else:
     base=Image.new('RGB',(512,512),(7,18,33));d=ImageDraw.Draw(base)
