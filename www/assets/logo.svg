@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="0.85" y2="1"><stop stop-color="#152c43"/><stop offset="1" stop-color="#070e1b"/></linearGradient><linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#9faec2"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#667e98"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#20e3ff"/><stop offset="1" stop-color="#0062db"/></linearGradient></defs>
+<rect x="8" y="8" width="496" height="496" rx="96" fill="url(#bg)" stroke="#00bbfa" stroke-width="10"/>
+<circle cx="256" cy="210" r="134" fill="none" stroke="url(#metal)" stroke-width="28" stroke-dasharray="48 10"/>
+<g stroke="#b6cadb" stroke-width="5"><path d="M188 130 280 115 354 154 354 252 260 274 182 239Z" fill="url(#metal)"/><path d="M188 130 260 175 354 154 M260 175V274" fill="none"/><ellipse cx="269" cy="174" rx="34" ry="19" fill="#102030" stroke="#fff" stroke-width="4"/></g>
+<text x="256" y="359" text-anchor="middle" font-size="123" font-weight="900" font-family="Arial,sans-serif" font-style="italic" fill="url(#metal)">BYG</text>
+<rect x="78" y="393" width="356" height="42" rx="6" fill="url(#blue)"/>
+<text x="256" y="420" text-anchor="middle" font-size="23" font-weight="900" font-family="Arial,sans-serif" fill="#ffffff" letter-spacing="2">INDUSTRIAL CALC</text>
+</svg>

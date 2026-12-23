@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {volume,weightKg,costing,optimizeBar,optimizePlate,polygonArea,toMMvalues} from '../www/calc.mjs';
+const close=(a,b,t=1e-7)=>assert.ok(Math.abs(a-b)<=t,`${a} ≠ ${b}`);
+test('tungsten carbide reference 18 x 150 at 14.5',()=>close(weightKg(volume('cylinder',{d:18,l:150}),14.5)*1000,553.4700857,.001));
+test('steel block 100×50×20',()=>close(weightKg(volume('block',{a:100,b:50,l:20}),7.85),.785));
+test('hex across flats 20 length 100',()=>close(volume('hex',{a:20,l:100}),Math.sqrt(3)/2*400*100));
+test('hollow pipe',()=>close(volume('pipe',{d:20,id:10,l:100}),Math.PI*75*100));
+test('flange 4 holes and bore',()=>close(volume('flange',{d:100,id:20,l:10,hd:5,n:4}),Math.PI/4*(10000-400-4*25)*10));
+test('step shaft',()=>close(volume('step',{d:10,l:20,d2:20,l2:10}),Math.PI/4*(100*20+400*10)));
+test('irregular polygon',()=>close(polygonArea([[0,0],[100,0],[100,50],[0,50]]),5000));
+test('polygon extrusion',()=>close(volume('polygon2d',{l:10},[[0,0],[10,0],[10,10],[0,10]]),1000));
+test('dimensions convert inches',()=>close(volume('block',toMMvalues({a:1,b:1,l:1},'in','block')),25.4**3));
+test('hollow fails inner > outer',()=>assert.throws(()=>volume('pipe',{d:10,id:12,l:10})));
+test('cost GST salvage',()=>{const c=costing({rawKg:1,finishedKg:.5,qty:10,rate:100,scrapRate:20,gst:18});close(c.total,1062);});
+test('bar nesting',()=>{const p=optimizeBar({stock:1000,part:200,kerf:2,end:0,qty:10});assert.equal(p.count,4);assert.equal(p.bars,3)});
+test('plate nesting',()=>{const p=optimizePlate({sw:1000,sh:1000,pw:250,ph:500,qty:8});assert.equal(p.per,8);assert.equal(p.sheets,1)});

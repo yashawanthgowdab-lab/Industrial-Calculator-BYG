@@ -1,0 +1,59 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run engineering formula tests
+        run: npm test
+      - name: Initialize Android
+        run: npx cap add android
+      - name: Generate icons and feature graphic
+        run: |
+          python3 -m pip install --user pillow
+          python3 scripts/generate_icons.py
+      - name: Sync app into Android
+        run: npx cap sync android
+      - name: Assemble installable debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Build unsigned release AAB (for later secure signing)
+        working-directory: android
+        run: ./gradlew bundleRelease --no-daemon
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Industrial-Calculator-BYG.apk
+      - name: Upload installable Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Industrial-Calculator-BYG-APK
+          path: Industrial-Calculator-BYG.apk
+          retention-days: 30
+      - name: Upload unsigned AAB build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: Industrial-Calculator-BYG-Unsigned-AAB
+          path: android/app/build/outputs/bundle/release/*.aab
+          retention-days: 15
