@@ -33,3 +33,26 @@ function computeBar(){try{let r=optimizeBar(readFields($('barDims')));$('barResu
 function computePlate(){try{let r=optimizePlate(readFields($('plateDims')));$('plateResult').innerHTML=`Pieces per plate: <strong>${r.per}</strong><br>Plates to buy: <strong>${r.sheets}</strong><br>Grid per plate: ${r.cols} × ${r.rows}${r.pw!==+readFields($('plateDims')).pw?' (rotated)':''}<br>Utilization: <strong>${round(r.utilization)}%</strong>`;let cw=140/r.cols,ch=100/r.rows;let rects=[];for(let i=0;i<Math.min(r.cols,50);i++)for(let j=0;j<Math.min(r.rows,50);j++)rects.push(`<rect x="${20+i*cw}" y="${15+j*ch}" width="${cw*.91}" height="${ch*.91}" rx="1" fill="#388dbb" stroke="#c1ebff" stroke-width=".6"/>`);$('plateDrawing').innerHTML=`<svg viewBox="0 0 180 130" aria-label="Illustrative rectangular plate grid"><rect x="17" y="12" width="147" height="108" fill="#15354d" stroke="#1accff" stroke-width="2"/>${rects.join('')}</svg>`}catch(e){toast(e.message)}}
 function renderMaterials(){let q=$('materialSearch').value.toLowerCase(),items=state.materials.filter(x=>(x.name+' '+x.category).toLowerCase().includes(q)).slice(0,250);$('materialRows').innerHTML=items.map(x=>`<tr><td>${esc(x.name)}</td><td>${fmt(x.density,3)}</td><td>${esc(x.category)}</td></tr>`).join('')}
 function init(){SHAPES.forEach(s=>{$('shape').add(new Option(s.name,s.id));if(s.id!=='polygon2d')$('featureShape').add(new Option(s.name,s.id))});$('shape').value='cylinder';$('featureShape').value='cylinder';materialSelect();changeShape();renderFeatureShape();initExtraForms();bindForms();renderMaterials();featuresView();computeBar();computePlate();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}init();
+function initMachining(){
+const ids=['mcTool','mcMaterial','mcSub','mcCoat','mcUnits','mcD','mcZ','mcThread','mcVc','mcF','mcLimit','mcOp','mcCool','mcMode','mcRef'];
+state.materials.forEach(m=>$('mcMaterial').add(new Option(m.name)));
+function run(){
+const t=$('mcTool').value,inch=$('mcUnits').value==='in',tap=t.toLowerCase().includes('tap'),thread=t.includes('thread mill'),mill=thread||/mill|cutter/.test(t),u=inch?'in':'mm';
+$('mcZBox').hidden=!mill;$('mcThreadBox').hidden=!thread;
+$('mcDLabel').textContent=(tap?'Nominal tap diameter':'Effective cutting diameter')+' ('+u+')';
+$('mcThreadLabel').textContent='Thread diameter ('+u+')';
+$('mcVcLabel').textContent='Catalog cutting speed ('+(inch?'ft/min':'m/min')+')';
+$('mcFLabel').textContent=(tap?'Thread pitch / lead':mill?'Catalog feed per tooth':'Catalog feed per revolution')+' ('+u+')';
+const d=+$('mcD').value,v=+$('mcVc').value,f=+$('mcF').value,z=+$('mcZ').value,lim=+$('mcLimit').value,td=+$('mcThread').value;
+for(const id of ['mcRpm','mcFeed','mcActual','mcRev'])$(id).textContent='—';
+if(![d,v,f,lim].every(x=>Number.isFinite(x)&&x>0)||mill&&(!Number.isInteger(z)||z<1)||thread&&(!(td>0)||t.startsWith('Internal')&&td<=d)){ $('mcStatus').textContent='Enter valid catalog speed, feed, diameter and RPM limit.';return;}
+const raw=v*(inch?12:1000)/(Math.PI*d),n=Math.floor(Math.min(raw,lim)),rev=f*(mill?z:1),factor=thread?(td+(t.startsWith('Internal')?-d:d))/td:1,feed=n*rev*factor;
+if(n<1||![feed,rev].every(Number.isFinite)){ $('mcStatus').textContent='Values outside calculation range.';return;}
+$('mcRpm').textContent=fmt(n,0)+' RPM';$('mcFeed').textContent=fmt(feed,3)+' '+u+'/min';$('mcActual').textContent=fmt(Math.PI*d*n/(inch?12:1000),2)+' '+(inch?'ft/min':'m/min');$('mcRev').textContent=fmt(rev,5)+' '+u+'/rev';
+$('mcStatus').textContent=(raw>lim?'RPM limited; feed recalculated. ':'')+(thread?'Tool-centre circular feed. ':'')+'Calculated from your catalog inputs, not an automatic recommendation.';
+}
+ids.forEach(id=>$(id).addEventListener('input',run));
+$('mcUnits').addEventListener('change',()=>{for(const id of ['mcD','mcThread','mcVc','mcF'])$(id).value='';run()});
+for(const id of ['mcTool','mcMaterial','mcSub','mcCoat','mcOp','mcCool','mcMode'])$(id).addEventListener('change',()=>{ $('mcVc').value='';$('mcF').value='';run()});
+run();}
+initMachining();
